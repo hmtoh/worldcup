@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office World Cup Betting Pool</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0b1b2b;color:#fff;margin:0;padding:40px}
+.container{max-width:1200px;margin:auto}
+h1{text-align:center;font-size:48px;margin:10px 0}
+h3{text-align:center;color:#f3c94b;letter-spacing:2px}
+.rules,.stats,.card{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:18px}
+.rules{max-width:760px;margin:20px auto}
+.stats{display:flex;gap:20px;justify-content:center;margin:20px auto}
+.stat{padding:10px 20px;background:#fff;color:#111;border-radius:10px;text-align:center;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;color:#222}
+.head{font-size:28px}
+input{width:70%;padding:8px}button{padding:8px 12px}
+.names span{display:inline-block;background:#eef;padding:6px 10px;border-radius:20px;margin:4px}
+.names a{margin-left:6px;color:red;cursor:pointer;text-decoration:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="container">
+<h3>🏆 OFFICE WORLD CUP BETTING POOL</h3>
+<h1>Pick your team.<br>Place your bet.<br>Winner takes all.</h1>
+<div class="rules"><b>How to Play</b><ul>
+<li>You may pick one or more teams.</li><li>Each pick costs <b>$2</b>.</li>
+<li>Add your name under every team you're backing.</li>
+<li>If you picked the winning team, you win.</li>
+<li>If more than one person picked the winning team, the prize pool will be shared equally among all winners.</li></ul></div>
+<div class="stats"><div class="stat"><div id="picks">0</div>Total Picks</div><div class="stat"><div>$<span id="pool">0</span></div>Prize Pool</div></div>
+<div id="grid" class="grid"></div>
+</div>
+<script>
+const teams=[["🇫🇷","France"],["🇲🇦","Morocco"],["🇪🇸","Spain"],["🇧🇪","Belgium"],["🇳🇴","Norway"],["🏴","England"],["🇦🇷","Argentina"],["🇨🇭","Switzerland"]];
+const grid=document.getElementById('grid');
+function save(){localStorage.setItem('wcPool',JSON.stringify(data))}
+let data=JSON.parse(localStorage.getItem('wcPool')||'{}');
+teams.forEach((t,i)=>{
+ if(!data[t[1]])data[t[1]]=[];
+ const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<div class=head>${t[0]}</div><h3>${t[1]}</h3><input placeholder="Your name"><button>Add</button><div class=names></div>`;
+ grid.appendChild(c);
+ const inp=c.querySelector('input'),btn=c.querySelector('button'),names=c.querySelector('.names');
+ function render(){names.innerHTML='';data[t[1]].forEach((n,idx)=>{let s=document.createElement('span');s.innerHTML=n+' <a>×</a>';s.querySelector('a').onclick=()=>{data[t[1]].splice(idx,1);save();render();update()};names.appendChild(s)});}
+ function add(){let v=inp.value.trim();if(!v)return;data[t[1]].push(v);inp.value='';save();render();update();}
+ btn.onclick=add;inp.onkeydown=e=>{if(e.key==='Enter')add()};render();
+});
+function update(){let total=Object.values(data).reduce((a,b)=>a+b.length,0);document.getElementById('picks').textContent=total;document.getElementById('pool').textContent=total*2}
+update();
+</script></body></html>
